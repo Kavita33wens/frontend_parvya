@@ -35,7 +35,8 @@ const initial_obj: VendorFormState = {
     certpic: null,
 };
 
-const API_URL = "http://localhost:2002/vendor";
+const API_URL = import.meta.env.VITE_API_URL;
+const API = `${API_URL}/favs`;
 
 const inputClass =
     "w-full min-w-0 rounded-xl border border-[#E8D8C8] bg-[#FFFCF8] px-4 py-3.5 text-sm text-[#4B1D2A] shadow-sm outline-none transition placeholder:text-[#A9958F] hover:border-[#D8B7B0] focus:border-[#9B4A59] focus:ring-4 focus:ring-[#9B4A59]/10";

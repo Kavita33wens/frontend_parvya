@@ -5,7 +5,8 @@ import {
     type FormEvent,
     type ReactNode,
 } from "react";
-
+const API_URL = import.meta.env.VITE_API_URL;
+const API = `${API_URL}/citizen`;
 type CitizenForm = {
     emailid: string;
     contact: string;
@@ -28,7 +29,7 @@ const initialForm: CitizenForm = {
     city: "",
 };
 
-const API = "http://localhost:2002/citizen";
+
 
 export default function CitizenRegister() {
     const [obj, setObj] = useState<CitizenForm>(initialForm);

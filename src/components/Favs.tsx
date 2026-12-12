@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
 import { getWishlistEmail } from "./wishlistUser";
-
-const API = "http://localhost:2002/favs";
+const API_URL = import.meta.env.VITE_API_URL;
+const API = `${API_URL}/favs`;
 
 type Vendor = {
     emailid: string;
@@ -117,7 +117,7 @@ export default function Favs() {
 
         try {
             const response = await fetch(
-                "http://localhost:2002/vendor/rate",
+                `${API_URL}/vendor/rate`,
                 {
                     method: "POST",
                     headers: {
