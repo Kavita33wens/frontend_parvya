@@ -2,6 +2,8 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL;
+const API = `${API_URL}/vendor`;
 
 interface VendorFormState {
     emailid: string;
@@ -35,8 +37,6 @@ const initial_obj: VendorFormState = {
     certpic: null,
 };
 
-const API_URL = import.meta.env.VITE_API_URL;
-const API = `${API_URL}/vendor`;
 
 const inputClass =
     "w-full min-w-0 rounded-xl border border-[#E8D8C8] bg-[#FFFCF8] px-4 py-3.5 text-sm text-[#4B1D2A] shadow-sm outline-none transition placeholder:text-[#A9958F] hover:border-[#D8B7B0] focus:border-[#9B4A59] focus:ring-4 focus:ring-[#9B4A59]/10";
