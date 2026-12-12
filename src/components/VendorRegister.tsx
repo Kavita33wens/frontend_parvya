@@ -36,7 +36,7 @@ const initial_obj: VendorFormState = {
 };
 
 const API_URL = import.meta.env.VITE_API_URL;
-const API = `${API_URL}/favs`;
+const API = `${API_URL}/vendor`;
 
 const inputClass =
     "w-full min-w-0 rounded-xl border border-[#E8D8C8] bg-[#FFFCF8] px-4 py-3.5 text-sm text-[#4B1D2A] shadow-sm outline-none transition placeholder:text-[#A9958F] hover:border-[#D8B7B0] focus:border-[#9B4A59] focus:ring-4 focus:ring-[#9B4A59]/10";
@@ -145,9 +145,10 @@ function VendorRegister() {
 
         try {
             const resp = await axios.post(
-                `${API_URL}/save`,
+                `${API}/save`,
                 makeFormData()
             );
+            
 
             setMessage(
                 resp.data.msg || "Vendor registered successfully."
@@ -165,10 +166,12 @@ function VendorRegister() {
         }
 
         try {
-            const resp = await axios.post(
-                `${API_URL}/do-find`,
-                new URLSearchParams({ emailid: obj.emailid })
-            );
+            
+               const resp = await axios.post(
+                   `${API}/do-find`,
+                   new URLSearchParams({ emailid: obj.emailid })
+               );
+                
 
             if (resp.data.status === true && resp.data.msg) {
                 const record = resp.data.msg;
@@ -206,7 +209,7 @@ function VendorRegister() {
 
         try {
             const resp = await axios.post(
-                `${API_URL}/update`,
+                `${API}/update`,
                 makeFormData()
             );
 
