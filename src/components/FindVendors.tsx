@@ -36,8 +36,10 @@ type Vendor = {
     count?: number;
 };
 
-const API = "http://localhost:2002/find-vendors";
-const FAVS_API = "http://localhost:2002/favs";
+const API_URL = import.meta.env.VITE_API_URL;
+
+const API = `${API_URL}/find-vendors`;
+const FAVS_API = `${API_URL}/favs`;
 
 export default function FindVendors() {
 
